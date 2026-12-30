@@ -1,0 +1,1861 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Manisaspor x Tarzanlar • 1965</title>
+  <style>
+    :root {
+      --bg: #0b0b0c;
+      --surface: #141416;
+      --surface-2: #1c1c20;
+      --border: #2a2a30;
+      --text: #f5f5f7;
+      --muted: #9e9ea7;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --green: #22c55e;
+      --red: #ef4444;
+      --amber: #f59e0b;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", Arial, sans-serif;
+      line-height: 1.45;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding-bottom: 84px;
+    }
+
+    /* Üst Sabit Başlık (Header) */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 11, 12, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .brand-logos {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .logo-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      padding: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .logo-badge:hover {
+      border-color: var(--gold);
+    }
+
+    .logo-badge:active {
+      transform: scale(0.94);
+    }
+
+    .logo-badge-dark {
+      background: #0b0b0c;
+    }
+
+    .logo-badge-light {
+      background: #ffffff;
+    }
+
+    .logo-badge img,
+    .logo-badge svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logo-x {
+      color: var(--gold);
+      font-size: 16px;
+      font-weight: 900;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .brand-collab-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.35px;
+      color: var(--gold);
+      text-align: center;
+      line-height: 1.1;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .logo-reset-wrap {
+      text-align: center;
+      line-height: 1;
+    }
+
+    .logo-reset-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    .logo-reset-btn:hover {
+      color: var(--gold);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      font-size: 17px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-2);
+      border-color: var(--gold);
+    }
+
+    .notif-dot {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    /* Ana Konteyner */
+    .main-container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 14px 24px;
+    }
+
+    .section-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title .accent-bar {
+      width: 4px;
+      height: 18px;
+      background: var(--gold);
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    /* Kartlar */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card-gold {
+      border-color: rgba(212, 175, 55, 0.45);
+      background: linear-gradient(145deg, #171612 0%, #141416 100%);
+    }
+
+    /* Butonlar */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #0b0b0c;
+      border-color: var(--gold);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    /* Rozetler */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .badge-gold {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: rgba(212, 175, 55, 0.4);
+    }
+
+    .badge-win {
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+      border-color: rgba(34, 197, 94, 0.35);
+    }
+
+    .badge-draw {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .badge-loss {
+      background: rgba(239, 68, 68, 0.16);
+      color: #f87171;
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    /* Hero / Geri Sayım */
+    .hero-teams {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 12px 0;
+      text-align: center;
+    }
+
+    .hero-team {
+      flex: 1;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .hero-vs {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--gold);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .cd-box {
+      background: #0d0d0f;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 4px;
+      text-align: center;
+    }
+
+    .cd-num {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+
+    .cd-label {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 2px;
+      text-transform: uppercase;
+    }
+
+    /* Özet İstatistik Izgarası */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Filtre Çipleri */
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--gold);
+      color: #0b0b0c;
+      border-color: var(--gold);
+    }
+
+    /* Oyuncu Kartları */
+    .players-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .player-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .player-card.captain {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.12) 0%, #141416 100%);
+    }
+
+    .player-num {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 15px;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .player-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .player-name {
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .player-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Maç Kartları */
+    .match-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .match-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .match-body {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .match-team {
+      flex: 1;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .match-team.home {
+      text-align: right;
+    }
+
+    .match-team.away {
+      text-align: left;
+    }
+
+    .match-team.ms {
+      color: var(--gold);
+      font-weight: 900;
+    }
+
+    .match-score {
+      min-width: 68px;
+      text-align: center;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: #0d0d0f;
+      border: 1px solid var(--border);
+      font-weight: 900;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .match-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* Puan Durumu Tablosu */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      font-size: 12px;
+    }
+
+    th, td {
+      padding: 10px 8px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    th {
+      background: #101012;
+      color: var(--muted);
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    th:hover {
+      color: var(--gold);
+    }
+
+    td.team-col, th.team-col {
+      text-align: left;
+      padding-left: 12px;
+    }
+
+    tr.highlight-ms {
+      background: rgba(212, 175, 55, 0.14);
+      outline: 1.5px solid var(--gold);
+      outline-offset: -1.5px;
+    }
+
+    tr.highlight-ms td {
+      color: #fff;
+      font-weight: 800;
+    }
+
+    tr.leader-row td:first-child {
+      color: var(--green);
+      font-weight: 900;
+    }
+
+    /* Alt Navigasyon */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: rgba(14, 14, 16, 0.96);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      padding: 10px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+
+    .nav-btn .nav-icon {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .nav-btn.active {
+      color: var(--gold);
+    }
+
+    /* İlk 11 Saha */
+    .pitch {
+      background: linear-gradient(180deg, #14532d 0%, #166534 50%, #14532d 100%);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-radius: 14px;
+      padding: 16px 10px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 360px;
+      overflow: hidden;
+    }
+
+    .pitch::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .pitch-row {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+      gap: 6px;
+    }
+
+    .pitch-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      min-width: 58px;
+    }
+
+    .slot-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #0b0b0c;
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+    }
+
+    .slot-name {
+      font-size: 10px;
+      font-weight: 700;
+      background: rgba(0, 0, 0, 0.72);
+      color: #fff;
+      padding: 2px 6px;
+      border-radius: 6px;
+      max-width: 78px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+    }
+
+    /* Modallar */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #0d0d0f;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Quiz & Haber */
+    .news-item {
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .news-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .news-date {
+      font-size: 11px;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .news-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .news-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .quiz-option.correct {
+      background: rgba(34, 197, 94, 0.2);
+      border-color: var(--green);
+      color: #86efac;
+    }
+
+    .quiz-option.wrong {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: var(--red);
+      color: #fca5a5;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 14px;
+      border-left: 2px solid var(--gold);
+    }
+
+    .timeline-year {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .timeline-text {
+      font-size: 13px;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    /* Toast Mesaj */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 88px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--gold);
+      color: #0b0b0c;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (min-width: 640px) {
+      .logo-badge {
+        width: 52px;
+        height: 52px;
+      }
+      .brand-collab-title {
+        font-size: 13px;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .players-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ÜST SABİT HEADER -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logos">
+          <input type="file" id="upload-logo-ms" accept="image/*" style="display:none;" onchange="handleLogoUpload(event, 'ms')" />
+          <input type="file" id="upload-logo-tarzan" accept="image/*" style="display:none;" onchange="handleLogoUpload(event, 'tarzan')" />
+
+          <!-- Sol Logo: Manisaspor 1965 -->
+          <div class="logo-badge logo-badge-dark" id="logo-slot-ms" title="Manisaspor 1965 - Kendi görselini yüklemek için dokun" onclick="document.getElementById('upload-logo-ms').click()">
+            <svg viewBox="0 0 100 116" xmlns="http://www.w3.org/2000/svg" aria-label="Manisaspor 1965 Arması">
+              <path d="M50 3 L94 18 L94 58 C94 84 74 102 50 113 C26 102 6 84 6 58 L6 18 Z" fill="#666666" stroke="#3f3f46" stroke-width="2"/>
+              <path d="M50 7 L90 21 L90 57 C90 81 72 98 50 108 C28 98 10 81 10 57 L10 21 Z" fill="#ffffff"/>
+              <path d="M50 7 L90 21 L90 36 L10 36 L10 21 Z" fill="#E10600"/>
+              <text x="50" y="30" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="900" font-family="Arial Black, Arial, sans-serif">1965</text>
+              <rect x="10" y="36" width="80" height="19" fill="#000000"/>
+              <text x="50" y="49.5" text-anchor="middle" fill="#ffffff" font-size="10.2" font-weight="900" letter-spacing="0.2" font-family="Arial Black, Arial, sans-serif">MANİSASPOR</text>
+              <path d="M23 61 C20 57 17 59 19 63 C22 61 25 63 23 61 Z" fill="#2e7d32"/>
+              <g fill="#facc15" stroke="#eab308" stroke-width="0.6">
+                <circle cx="20" cy="67" r="2.6"/><circle cx="25" cy="67" r="2.6"/>
+                <circle cx="18" cy="71.5" r="2.6"/><circle cx="23" cy="71.5" r="2.6"/><circle cx="28" cy="71.5" r="2.6"/>
+                <circle cx="20.5" cy="76" r="2.6"/><circle cx="25.5" cy="76" r="2.6"/>
+                <circle cx="23" cy="80.5" r="2.6"/>
+              </g>
+              <path d="M77 61 C80 57 83 59 81 63 C78 61 75 63 77 61 Z" fill="#2e7d32"/>
+              <g fill="#facc15" stroke="#eab308" stroke-width="0.6">
+                <circle cx="75" cy="67" r="2.6"/><circle cx="80" cy="67" r="2.6"/>
+                <circle cx="72" cy="71.5" r="2.6"/><circle cx="77" cy="71.5" r="2.6"/><circle cx="82" cy="71.5" r="2.6"/>
+                <circle cx="74.5" cy="76" r="2.6"/><circle cx="79.5" cy="76" r="2.6"/>
+                <circle cx="77" cy="80.5" r="2.6"/>
+              </g>
+              <path d="M36 82 L36 60 L50 75 L64 60 L64 82" fill="none" stroke="#000000" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M56 62 C44 58 40 67 50 71 C60 75 56 85 44 81" fill="none" stroke="#000000" stroke-width="3.6" stroke-linecap="round"/>
+              <circle cx="50" cy="96" r="9" fill="#ffffff" stroke="#000000" stroke-width="1.6"/>
+              <polygon points="50,90.5 54,93.5 52.5,98 47.5,98 46,93.5" fill="#000000"/>
+              <line x1="50" y1="90.5" x2="50" y2="87" stroke="#000000" stroke-width="1.1"/>
+              <line x1="54" y1="93.5" x2="58" y2="92" stroke="#000000" stroke-width="1.1"/>
+              <line x1="52.5" y1="98" x2="55.5" y2="102" stroke="#000000" stroke-width="1.1"/>
+              <line x1="47.5" y1="98" x2="44.5" y2="102" stroke="#000000" stroke-width="1.1"/>
+              <line x1="46" y1="93.5" x2="42" y2="92" stroke="#000000" stroke-width="1.1"/>
+            </svg>
+          </div>
+
+          <span class="logo-x">×</span>
+
+          <!-- Sağ Logo: Tarzanlar 1984 -->
+          <div class="logo-badge logo-badge-light" id="logo-slot-tarzan" title="Tarzanlar 1984 - Kendi görselini yüklemek için dokun" onclick="document.getElementById('upload-logo-tarzan').click()">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Tarzanlar 1984 Logosu">
+              <rect width="100" height="100" rx="10" fill="#ffffff"/>
+              <path d="M51 14 C41 11 33 17 24 19 C30 22 35 23 39 22 C31 27 25 32 19 36 C28 35 37 31 44 26 L56 27 C58 20 55 16 51 14 Z" fill="#6b1f1f"/>
+              <ellipse cx="50" cy="24" rx="7.5" ry="9" fill="#e6be98" stroke="#3b1d14" stroke-width="1.2"/>
+              <path d="M47 26 Q50 29 53 26" fill="none" stroke="#6b1f1f" stroke-width="1.3" stroke-linecap="round"/>
+              <path d="M40 37 L27 29 L22 36" fill="none" stroke="#e6be98" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="22" cy="36" r="4.5" fill="#e6be98" stroke="#3b1d14" stroke-width="1.1"/>
+              <path d="M60 37 L74 28 L77 19" fill="none" stroke="#e6be98" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="77" cy="19" r="4.5" fill="#e6be98" stroke="#3b1d14" stroke-width="1.1"/>
+              <path d="M38 35 L62 35 L58 60 L42 60 Z" fill="#e6be98" stroke="#3b1d14" stroke-width="1.2"/>
+              <path d="M42 44 Q46 47 50 44 Q54 47 58 44" fill="none" stroke="#8c583a" stroke-width="1.1" stroke-linecap="round"/>
+              <path d="M41 58 L59 58 L62 72 L50 67 L38 72 Z" fill="#7a1515" stroke="#3b0c0c" stroke-width="1.2"/>
+              <text x="50" y="83" text-anchor="middle" fill="#ffffff" stroke="#7a1515" stroke-width="3.2" paint-order="stroke fill" font-size="14.5" font-weight="900" font-style="italic" font-family="Arial Black, Arial, sans-serif">TARZANLAR</text>
+              <text x="50" y="96" text-anchor="middle" fill="#ffffff" stroke="#7a1515" stroke-width="2.8" paint-order="stroke fill" font-size="12.5" font-weight="900" font-style="italic" font-family="Arial Black, Arial, sans-serif">1984</text>
+            </svg>
+          </div>
+        </div>
+        <div class="brand-collab-title" onclick="switchTab('ozet')">Manisaspor x Tarzanlar</div>
+        <div class="logo-reset-wrap" id="logo-reset-wrap" style="display:none;">
+          <button type="button" class="logo-reset-btn" onclick="resetCustomLogos()">Varsayılan logolara dön</button>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn" title="Ara" onclick="openSearchModal()">🔍</button>
+        <button class="icon-btn" title="Bildirimler" onclick="openNotificationsModal()">
+          🔔
+          <span class="notif-dot"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ANA İÇERİK -->
+  <main class="main-container" id="app-content"></main>
+
+  <!-- ALT NAVİGASYON -->
+  <nav class="bottom-nav">
+    <div class="nav-inner">
+      <button class="nav-btn active" data-tab="ozet" onclick="switchTab('ozet')">
+        <span class="nav-icon">🏠</span>
+        <span>Özet</span>
+      </button>
+      <button class="nav-btn" data-tab="kadro" onclick="switchTab('kadro')">
+        <span class="nav-icon">👥</span>
+        <span>Kadro</span>
+      </button>
+      <button class="nav-btn" data-tab="fikstur" onclick="switchTab('fikstur')">
+        <span class="nav-icon">📅</span>
+        <span>Fikstür</span>
+      </button>
+      <button class="nav-btn" data-tab="lig" onclick="switchTab('lig')">
+        <span class="nav-icon">📊</span>
+        <span>PGL 10</span>
+      </button>
+      <button class="nav-btn" data-tab="tarzanlar" onclick="switchTab('tarzanlar')">
+        <span class="nav-icon">⭐</span>
+        <span>Tarzanlar</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- GENEL MODAL -->
+  <div class="modal-backdrop" id="modal-backdrop" onclick="if(event.target === this) closeModal()">
+    <div class="modal" id="modal-box">
+      <div class="modal-header">
+        <div class="modal-title" id="modal-title">Başlık</div>
+        <button class="btn btn-sm" onclick="closeModal()">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ========================
+       VERİ ANAHTARLARI (v5)
+       ======================== */
+    var KEY_PREFIX = "manisaspor_v5_";
+    var KEYS = {
+      players: KEY_PREFIX + "players",
+      captain: KEY_PREFIX + "captain",
+      fixtures: KEY_PREFIX + "fixtures",
+      lineup: KEY_PREFIX + "lineup",
+      formation: KEY_PREFIX + "formation",
+      predictions: KEY_PREFIX + "predictions",
+      logoMs: KEY_PREFIX + "custom_logo_ms",
+      logoTarzan: KEY_PREFIX + "custom_logo_tarzan"
+    };
+
+    var DEFAULT_PLAYERS = [
+      { id: 1, name: "Uğur Bozbay", pos: "Kaleci", num: 1, goals: 0, note: "Güven veren kaleci" },
+      { id: 2, name: "Harun Kıvrak", pos: "Kaleci", num: 12, goals: 0, note: "Genç kaleci" },
+      { id: 3, name: "Yiğit Demirbilek", pos: "Defans", num: 22, goals: 0, note: "Stoper" },
+      { id: 4, name: "Fırat Başkaya", pos: "Defans", num: 2, goals: 1, note: "Sağ bek" },
+      { id: 5, name: "Şevket Güngör", pos: "Defans", num: 3, goals: 1, note: "Sol bek" },
+      { id: 6, name: "Aykan Keskin", pos: "Orta Saha", num: 4, goals: 2, note: "Merkez orta saha" },
+      { id: 7, name: "Eray Ataseven", pos: "Orta Saha", num: 5, goals: 2, note: "Oyun kurucu" },
+      { id: 8, name: "Resül Özmen", pos: "Orta Saha", num: 18, goals: 1, note: "Dinamo orta saha" },
+      { id: 9, name: "Fatih Dumlu", pos: "Orta Saha", num: 34, goals: 1, note: "Kanat orta saha" },
+      { id: 10, name: "Atakan Doğanay", pos: "Orta Saha", num: 8, goals: 0, note: "Orta saha" },
+      { id: 11, name: "Ertuğrul Sancaktutan", pos: "Forvet", num: 9, goals: 2, note: "Hücum oyuncusu" },
+      { id: 12, name: "Nurullah Ası", pos: "Forvet", num: 10, goals: 8, note: "Gol Krallığı Lideri (8 Gol)" }
+    ];
+
+    var DEFAULT_STANDINGS = [
+      { team: "1965 Nurlupınar Gençlergücü", o: 13, g: 12, b: 1, m: 0, a: 34, y: 7 },
+      { team: "İzmir Çoruhlu FK", o: 13, g: 9, b: 2, m: 2, a: 27, y: 12 },
+      { team: "Akhisar 45 SK", o: 13, g: 8, b: 3, m: 2, a: 23, y: 11 },
+      { team: "Güzelbahçe Belediyespor", o: 13, g: 7, b: 3, m: 3, a: 22, y: 14 },
+      { team: "İzton Torbalıspor", o: 13, g: 7, b: 2, m: 4, a: 21, y: 15 },
+      { team: "Manisaspor", o: 13, g: 6, b: 2, m: 5, a: 18, y: 16, highlight: true },
+      { team: "Manisa Karaköyspor", o: 13, g: 5, b: 3, m: 5, a: 17, y: 17 },
+      { team: "Turgutlu 1984", o: 13, g: 5, b: 2, m: 6, a: 16, y: 19 },
+      { team: "Salihli Belediyespor", o: 13, g: 4, b: 4, m: 5, a: 15, y: 18 },
+      { team: "Söke Spor", o: 13, g: 4, b: 3, m: 6, a: 14, y: 20 },
+      { team: "Aydın Yıldızspor", o: 13, g: 3, b: 4, m: 6, a: 13, y: 21 },
+      { team: "Bergama Gençlerbirliği", o: 13, g: 3, b: 2, m: 8, a: 12, y: 24 },
+      { team: "Soma 301 Karaelmas", o: 13, g: 2, b: 2, m: 9, a: 10, y: 25 },
+      { team: "Kula Ülküspor", o: 13, g: 1, b: 1, m: 11, a: 8, y: 31 }
+    ];
+
+    /* 26 Maç: İlk yarı 13 maç (6G 2B 5M, 18A 16Y) + İkinci yarı 13 maç */
+    var DEFAULT_FIXTURES = [
+      { id: 1, week: 1, date: "2026-09-20", time: "15:00", home: "1965 Nurlupınar Gençlergücü", away: "Manisaspor", homeScore: 3, awayScore: 1, status: "played", note: "Sezon açılışı deplasmanı" },
+      { id: 2, week: 2, date: "2026-09-27", time: "15:00", home: "Manisaspor", away: "Kula Ülküspor", homeScore: 2, awayScore: 0, status: "played", note: "İç sahada ilk galibiyet" },
+      { id: 3, week: 3, date: "2026-10-04", time: "15:00", home: "Söke Spor", away: "Manisaspor", homeScore: 1, awayScore: 1, status: "played", note: "Deplasmanda 1 puan" },
+      { id: 4, week: 4, date: "2026-10-11", time: "14:30", home: "Manisaspor", away: "Salihli Belediyespor", homeScore: 2, awayScore: 1, status: "played", note: "Manisa derbisi galibiyeti" },
+      { id: 5, week: 5, date: "2026-10-18", time: "14:30", home: "İzmir Çoruhlu FK", away: "Manisaspor", homeScore: 2, awayScore: 0, status: "played", note: "İzmir deplasmanı" },
+      { id: 6, week: 6, date: "2026-10-25", time: "14:30", home: "Manisaspor", away: "Soma 301 Karaelmas", homeScore: 2, awayScore: 1, status: "played", note: "Zorlu mücadelede 3 puan" },
+      { id: 7, week: 7, date: "2026-11-02", time: "14:30", home: "Manisaspor", away: "İzton Torbalıspor", homeScore: 3, awayScore: 1, status: "played", note: "Mümin Özkasap'ta net galibiyet" },
+      { id: 8, week: 8, date: "2026-11-09", time: "14:30", home: "Turgutlu 1984", away: "Manisaspor", homeScore: 2, awayScore: 1, status: "played", note: "Turgutlu deplasmanı" },
+      { id: 9, week: 9, date: "2026-11-16", time: "14:00", home: "Manisaspor", away: "Aydın Yıldızspor", homeScore: 0, awayScore: 1, status: "played", note: "Şanssız iç saha kaybı" },
+      { id: 10, week: 10, date: "2026-11-23", time: "14:00", home: "Bergama Gençlerbirliği", away: "Manisaspor", homeScore: 1, awayScore: 0, status: "played", note: "Bergama deplasmanı" },
+      { id: 11, week: 11, date: "2026-12-06", time: "14:00", home: "Akhisar 45 SK", away: "Manisaspor", homeScore: 1, awayScore: 1, status: "played", note: "Akhisar derbisinde beraberlik" },
+      { id: 12, week: 12, date: "2026-12-13", time: "14:00", home: "Manisaspor", away: "Güzelbahçe Belediyespor", homeScore: 2, awayScore: 1, status: "played", note: "İç sahada kritik 3 puan" },
+      { id: 13, week: 13, date: "2026-12-27", time: "14:00", home: "Manisa Karaköyspor", away: "Manisaspor", homeScore: 1, awayScore: 2, status: "played", note: "Müthiş geri dönüş! Nurullah Ası yıldızlaştı" },
+      { id: 14, week: 14, date: "2027-01-24", time: "14:30", home: "Manisaspor", away: "1965 Nurlupınar Gençlergücü", homeScore: null, awayScore: null, status: "upcoming", note: "Mümin Özkasap Spor Tesisleri • Liderle Dev Derbi" },
+      { id: 15, week: 15, date: "2027-01-31", time: "14:30", home: "Kula Ülküspor", away: "Manisaspor", homeScore: null, awayScore: null, status: "upcoming", note: "İkinci yarı deplasmanı" },
+      { id: 16, week: 16, date: "2027-02-07", time: "14:30", home: "Manisaspor", away: "Söke Spor", homeScore: null, awayScore: null, status: "upcoming", note: "Mümin Özkasap Spor Tesisleri" },
+      { id: 17, week: 17, date: "2027-02-14", time: "14:30", home: "Salihli Belediyespor", away: "Manisaspor", homeScore: null, awayScore: null, status: "upcoming", note: "Deplasman" },
+      { id: 18, week: 18, date: "2027-02-21", time: "14:30", home: "Manisaspor", away: "İzmir Çoruhlu FK", homeScore: null, awayScore: null, status: "upcoming", note: "Mümin Özkasap Spor Tesisleri" },
+      { id: 19, week: 19, date: "2027-02-28", time: "14:30", home: "Soma 301 Karaelmas", away: "Manisaspor", homeScore: null, awayScore: null, status: "upcoming", note: "Deplasman" },
+      { id: 20, week: 20, date: "2027-03-07", time: "14:30", home: "İzton Torbalıspor", away: "Manisaspor", homeScore: null, awayScore: null, status: "upcoming", note: "Deplasman" },
+      { id: 21, week: 21, date: "2027-03-14", time: "15:00", home: "Manisaspor", away: "Turgutlu 1984", homeScore: null, awayScore: null, status: "upcoming", note: "Mümin Özkasap Spor Tesisleri" },
+      { id: 22, week: 22, date: "2027-03-21", time: "15:00", home: "Aydın Yıldızspor", away: "Manisaspor", homeScore: null, awayScore: null, status: "upcoming", note: "Deplasman" },
+      { id: 23, week: 23, date: "2027-03-28", time: "15:00", home: "Manisaspor", away: "Bergama Gençlerbirliği", homeScore: null, awayScore: null, status: "upcoming", note: "Mümin Özkasap Spor Tesisleri" },
+      { id: 24, week: 24, date: "2027-04-04", time: "15:00", home: "Manisaspor", away: "Akhisar 45 SK", homeScore: null, awayScore: null, status: "upcoming", note: "Derbi rövanşı" },
+      { id: 25, week: 25, date: "2027-04-11", time: "15:00", home: "Güzelbahçe Belediyespor", away: "Manisaspor", homeScore: null, awayScore: null, status: "upcoming", note: "Deplasman" },
+      { id: 26, week: 26, date: "2027-04-18", time: "15:00", home: "Manisaspor", away: "Manisa Karaköyspor", homeScore: null, awayScore: null, status: "upcoming", note: "Sezon finali" }
+    ];
+
+    var NEWS_ITEMS = [
+      {
+        date: "30 Aralık 2026",
+        title: "24 Ocak Derbisi Öncesi Hazırlıklar Başlıyor",
+        desc: "Siyah-beyazlılar, 24 Ocak 2027 Pazar günü saat 14:30'da Mümin Özkasap Spor Tesisleri'nde lider 1965 Nurlupınar Gençlergücü'nü konuk edecek."
+      },
+      {
+        date: "27 Aralık 2026",
+        title: "Karaköyspor Deplasmanında Müthiş Geri Dönüş: 2-1!",
+        desc: "İlk yarının son haftasında Manisa Karaköyspor karşısında geriye düşen Tarzanlar, sahadan 2-1'lik kritik galibiyetle ayrılarak devreyi 20 puanla 6. sırada tamamladı."
+      },
+      {
+        date: "27 Aralık 2026",
+        title: "Nurullah Ası 8. Golüne Ulaştı",
+        desc: "Hücum hattının en formda ismi Nurullah Ası, ilk yarıdaki 13 maçta attığı 8 golle takımın en skorer oyuncusu ve gol krallığı lideri oldu."
+      }
+    ];
+
+    var QUIZ_QUESTIONS = [
+      { q: "Manisaspor hangi yılda kurulmuştur?", opts: ["1961", "1965", "1972", "1984"], ans: 1 },
+      { q: "Manisaspor taraftar grubunun ünlü adı nedir?", opts: ["Tarzanlar", "Körfez", "Tatanga", "Gecekondu"], ans: 0 },
+      { q: "Tarzanlar taraftar grubunun kuruluş yılı hangisidir?", opts: ["1965", "1978", "1984", "1992"], ans: 2 },
+      { q: "Manisaspor'un maçlarını oynadığı tesis hangisidir?", opts: ["Mümin Özkasap Spor Tesisleri", "Atatürk Stadı", "İnönü Stadı", "Alsancak Stadı"], ans: 0 },
+      { q: "2026-2027 ilk yarısında 8 golle takımın en skorer ismi kimdir?", opts: ["Eray Ataseven", "Nurullah Ası", "Fırat Başkaya", "Uğur Bozbay"], ans: 1 }
+    ];
+
+    var HISTORY_TIMELINE = [
+      { year: "1965", text: "Manisaspor kulübü siyah-beyaz renklerle resmen kuruldu." },
+      { year: "1984", text: "Efsane taraftar grubu Tarzanlar tribünlerdeki yerini aldı." },
+      { year: "2005", text: "Tarihinde ilk kez Süper Lig'e yükselerek büyük başarıya imza attı." },
+      { year: "2026", text: "PGL 10. Grup'ta ilk yarıyı 6 galibiyet, 2 beraberlik, 20 puanla 6. sırada tamamladı." }
+    ];
+
+    var FORMATIONS = {
+      "4-2-3-1": [["FW"], ["AM", "AM", "AM"], ["DM", "DM"], ["LB", "CB", "CB", "RB"], ["GK"]],
+      "4-3-3": [["LW", "ST", "RW"], ["CM", "CM", "CM"], ["LB", "CB", "CB", "RB"], ["GK"]],
+      "4-4-2": [["ST", "ST"], ["LM", "CM", "CM", "RM"], ["LB", "CB", "CB", "RB"], ["GK"]]
+    };
+
+    /* ========================
+       DURUM (STATE) YÖNETİMİ
+       ======================== */
+    var currentTab = "ozet";
+    var squadFilter = "Tümü";
+    var fixtureFilter = "all";
+    var sortCol = "p";
+    var sortDir = -1;
+    var tarzanSubTab = "ilk11";
+    var quizIndex = 0;
+    var quizScore = 0;
+    var quizAnswered = false;
+    var countdownInterval = null;
+    var DEFAULT_LOGO_MS_SVG = "";
+    var DEFAULT_LOGO_TARZAN_SVG = "";
+
+    function loadJSON(key, fallback) {
+      try {
+        var raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveJSON(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {}
+    }
+
+    function getPlayers() {
+      var list = loadJSON(KEYS.players, DEFAULT_PLAYERS);
+      return Array.isArray(list) ? list : DEFAULT_PLAYERS;
+    }
+
+    function getCaptainId() {
+      try {
+        var id = Number(localStorage.getItem(KEYS.captain));
+        return id || 12;
+      } catch (e) {
+        return 12;
+      }
+    }
+
+    function getFixtures() {
+      var list = loadJSON(KEYS.fixtures, DEFAULT_FIXTURES);
+      return Array.isArray(list) ? list : DEFAULT_FIXTURES;
+    }
+
+    function showToast(msg) {
+      var t = document.getElementById("toast");
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(function () { t.classList.remove("show"); }, 2200);
+    }
+
+    /* ========================
+       ÖZEL LOGO YÜKLEME
+       ======================== */
+    function initCustomLogos() {
+      var msSlot = document.getElementById("logo-slot-ms");
+      var tzSlot = document.getElementById("logo-slot-tarzan");
+      var resetWrap = document.getElementById("logo-reset-wrap");
+      if (!msSlot || !tzSlot) return;
+
+      if (!DEFAULT_LOGO_MS_SVG) DEFAULT_LOGO_MS_SVG = msSlot.innerHTML;
+      if (!DEFAULT_LOGO_TARZAN_SVG) DEFAULT_LOGO_TARZAN_SVG = tzSlot.innerHTML;
+
+      var savedMs = null;
+      var savedTz = null;
+      try {
+        savedMs = localStorage.getItem(KEYS.logoMs);
+        savedTz = localStorage.getItem(KEYS.logoTarzan);
+      } catch (e) {}
+
+      msSlot.innerHTML = savedMs ? '<img src="' + savedMs + '" alt="Manisaspor 1965 Logosu" />' : DEFAULT_LOGO_MS_SVG;
+      tzSlot.innerHTML = savedTz ? '<img src="' + savedTz + '" alt="Tarzanlar 1984 Logosu" />' : DEFAULT_LOGO_TARZAN_SVG;
+
+      if (resetWrap) {
+        resetWrap.style.display = (savedMs || savedTz) ? "block" : "none";
+      }
+    }
+
+    function handleLogoUpload(event, which) {
+      var file = event && event.target && event.target.files ? event.target.files[0] : null;
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          localStorage.setItem(which === "ms" ? KEYS.logoMs : KEYS.logoTarzan, e.target.result);
+          initCustomLogos();
+          showToast("Logo güncellendi!");
+        } catch (err) {
+          showToast("Görsel çok büyük, daha küçük bir dosya seçin.");
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetCustomLogos() {
+      try {
+        localStorage.removeItem(KEYS.logoMs);
+        localStorage.removeItem(KEYS.logoTarzan);
+      } catch (e) {}
+      initCustomLogos();
+      showToast("Varsayılan logolara dönüldü.");
+    }
+
+    /* ========================
+       MODAL & SEKME YÖNETİMİ
+       ======================== */
+    function openModal(title, html) {
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-body").innerHTML = html;
+      document.getElementById("modal-backdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modal-backdrop").classList.remove("open");
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      var btns = document.querySelectorAll(".nav-btn");
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.toggle("active", btns[i].getAttribute("data-tab") === tab);
+      }
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* ========================
+       GERİ SAYIM (24 Ocak 2027 14:30)
+       ======================== */
+    function startCountdown() {
+      if (countdownInterval) clearInterval(countdownInterval);
+      var target = new Date("2027-01-24T14:30:00+03:00").getTime();
+
+      function tick() {
+        var dEl = document.getElementById("cd-days");
+        var hEl = document.getElementById("cd-hours");
+        var mEl = document.getElementById("cd-mins");
+        var sEl = document.getElementById("cd-secs");
+        if (!dEl) return;
+
+        var diff = Math.max(0, target - Date.now());
+        var d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        var h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        var m = Math.floor((diff / (1000 * 60)) % 60);
+        var s = Math.floor((diff / 1000) % 60);
+
+        dEl.textContent = String(d).padStart(2, "0");
+        hEl.textContent = String(h).padStart(2, "0");
+        mEl.textContent = String(m).padStart(2, "0");
+        sEl.textContent = String(s).padStart(2, "0");
+      }
+
+      tick();
+      countdownInterval = setInterval(tick, 1000);
+    }
+
+    /* ========================
+       SEKME RENDER FONKSİYONLARI
+       ======================== */
+    function renderOzet() {
+      var players = getPlayers();
+      var capId = getCaptainId();
+      var cap = players.find(function (p) { return p.id === capId; }) || players[0];
+
+      var html = '' +
+        '<div class="card card-gold">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
+            '<span class="badge badge-gold">14. HAFTA • SIRADAKİ MAÇ</span>' +
+            '<span style="font-size:12px;color:var(--muted);">24 Ocak 2027 • 14:30</span>' +
+          '</div>' +
+          '<div class="hero-teams">' +
+            '<div class="hero-team" style="color:var(--gold);">Manisaspor</div>' +
+            '<div class="hero-vs">VS</div>' +
+            '<div class="hero-team">1965 Nurlupınar</div>' +
+          '</div>' +
+          '<div style="text-align:center;font-size:12px;color:var(--muted);margin-bottom:8px;">📍 Mümin Özkasap Spor Tesisleri</div>' +
+          '<div class="countdown-grid">' +
+            '<div class="cd-box"><div class="cd-num" id="cd-days">--</div><div class="cd-label">Gün</div></div>' +
+            '<div class="cd-box"><div class="cd-num" id="cd-hours">--</div><div class="cd-label">Saat</div></div>' +
+            '<div class="cd-box"><div class="cd-num" id="cd-mins">--</div><div class="cd-label">Dakika</div></div>' +
+            '<div class="cd-box"><div class="cd-num" id="cd-secs">--</div><div class="cd-label">Saniye</div></div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="stats-grid">' +
+          '<div class="stat-tile"><div class="stat-val">6.</div><div class="stat-lbl">Lig Sırası</div></div>' +
+          '<div class="stat-tile"><div class="stat-val">20</div><div class="stat-lbl">Puan (13 O)</div></div>' +
+          '<div class="stat-tile"><div class="stat-val">18 / 16</div><div class="stat-lbl">Gol (+2 Av)</div></div>' +
+          '<div class="stat-tile"><div class="stat-val">8</div><div class="stat-lbl">Nurullah Ası</div></div>' +
+        '</div>' +
+
+        '<div class="card">' +
+          '<div class="section-title-row" style="margin-bottom:6px;">' +
+            '<div class="section-title"><span class="accent-bar"></span>Taraftar Kaptanı</div>' +
+            '<button class="btn btn-sm" onclick="switchTab(\'kadro\')">Değiştir</button>' +
+          '</div>' +
+          '<div style="display:flex;align-items:center;gap:12px;">' +
+            '<div class="player-num" style="border-color:var(--gold);">#' + cap.num + '</div>' +
+            '<div>' +
+              '<div style="font-weight:800;font-size:15px;">' + cap.name + ' <span class="badge badge-gold">C</span></div>' +
+              '<div style="font-size:12px;color:var(--muted);">' + cap.pos + ' • ' + (cap.goals ? cap.goals + ' Gol' : cap.note) + '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="card">' +
+          '<div class="section-title" style="margin-bottom:8px;"><span class="accent-bar"></span>Güncel Haberler</div>' +
+          NEWS_ITEMS.map(function (n) {
+            return '<div class="news-item">' +
+              '<div class="news-date">' + n.date + '</div>' +
+              '<div class="news-title">' + n.title + '</div>' +
+              '<div class="news-desc">' + n.desc + '</div>' +
+            '</div>';
+          }).join("") +
+        '</div>';
+
+      return html;
+    }
+
+    function renderKadro() {
+      var players = getPlayers();
+      var capId = getCaptainId();
+      var positions = ["Tümü", "Kaleci", "Defans", "Orta Saha", "Forvet"];
+      var filtered = squadFilter === "Tümü" ? players : players.filter(function (p) { return p.pos === squadFilter; });
+
+      var html = '' +
+        '<div class="section-title-row">' +
+          '<div class="section-title"><span class="accent-bar"></span>Kadro & Kaptan (' + players.length + ')</div>' +
+          '<button class="btn btn-gold btn-sm" onclick="openAddPlayerModal()">+ Oyuncu Ekle</button>' +
+        '</div>' +
+        '<div class="chips">' +
+          positions.map(function (pos) {
+            return '<button class="chip ' + (squadFilter === pos ? "active" : "") + '" onclick="squadFilter=\'' + pos + '\';render();">' + pos + '</button>';
+          }).join("") +
+        '</div>' +
+        '<div class="players-grid">' +
+          filtered.map(function (p) {
+            var isCap = p.id === capId;
+            return '<div class="player-card ' + (isCap ? "captain" : "") + '">' +
+              '<div class="player-num">' + p.num + '</div>' +
+              '<div class="player-info">' +
+                '<div class="player-name">' + p.name + (isCap ? ' <span class="badge badge-gold">C Kaptan</span>' : '') + '</div>' +
+                '<div class="player-meta">' + p.pos + (p.goals > 0 ? ' • ⚽ ' + p.goals + ' Gol' : '') + '</div>' +
+                '<div class="player-meta" style="font-size:11px;">' + (p.note || "") + '</div>' +
+              '</div>' +
+              '<button class="btn btn-sm ' + (isCap ? "btn-gold" : "") + '" onclick="setCaptain(' + p.id + ')">' + (isCap ? "Kaptan" : "Kaptan Yap") + '</button>' +
+            '</div>';
+          }).join("") +
+        '</div>';
+
+      return html;
+    }
+
+    function setCaptain(id) {
+      try { localStorage.setItem(KEYS.captain, String(id)); } catch (e) {}
+      showToast("Taraftar kaptanı güncellendi!");
+      render();
+    }
+
+    function openAddPlayerModal() {
+      var html = '' +
+        '<div class="form-group"><label class="form-label">Ad Soyad</label><input class="form-input" id="new-p-name" placeholder="Örn: Ahmet Yılmaz" /></div>' +
+        '<div class="form-row">' +
+          '<div class="form-group"><label class="form-label">Mevki</label>' +
+            '<select class="form-select" id="new-p-pos"><option>Kaleci</option><option>Defans</option><option>Orta Saha</option><option>Forvet</option></select>' +
+          '</div>' +
+          '<div class="form-group"><label class="form-label">Forma No</label><input class="form-input" type="number" id="new-p-num" value="19" /></div>' +
+        '</div>' +
+        '<div class="form-group"><label class="form-label">Gol Sayısı</label><input class="form-input" type="number" id="new-p-goals" value="0" /></div>' +
+        '<button class="btn btn-gold" style="width:100%;" onclick="addNewPlayer()">Kaydet</button>';
+      openModal("Yeni Oyuncu Ekle", html);
+    }
+
+    function addNewPlayer() {
+      var name = (document.getElementById("new-p-name").value || "").trim();
+      if (!name) { showToast("Lütfen oyuncu adı girin."); return; }
+      var pos = document.getElementById("new-p-pos").value;
+      var num = Number(document.getElementById("new-p-num").value) || 99;
+      var goals = Number(document.getElementById("new-p-goals").value) || 0;
+      var players = getPlayers();
+      players.push({ id: Date.now(), name: name, pos: pos, num: num, goals: goals, note: "Taraftar eklemesi" });
+      saveJSON(KEYS.players, players);
+      closeModal();
+      showToast(name + " kadroya eklendi!");
+      render();
+    }
+
+    function renderFikstur() {
+      var fixtures = getFixtures();
+      var filtered = fixtures.filter(function (f) {
+        if (fixtureFilter === "played") return f.status === "played";
+        if (fixtureFilter === "upcoming") return f.status === "upcoming";
+        return true;
+      });
+
+      var html = '' +
+        '<div class="section-title-row">' +
+          '<div class="section-title"><span class="accent-bar"></span>Fikstür & Sonuçlar (' + fixtures.length + ')</div>' +
+          '<div style="display:flex;gap:6px;">' +
+            '<button class="btn btn-gold btn-sm" onclick="openAddMatchModal()">+ Maç Ekle</button>' +
+            '<button class="btn btn-sm" onclick="resetFixtures()">Sıfırla</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="chips">' +
+          '<button class="chip ' + (fixtureFilter === "all" ? "active" : "") + '" onclick="fixtureFilter=\'all\';render();">Tümü (26)</button>' +
+          '<button class="chip ' + (fixtureFilter === "played" ? "active" : "") + '" onclick="fixtureFilter=\'played\';render();">Oynananlar</button>' +
+          '<button class="chip ' + (fixtureFilter === "upcoming" ? "active" : "") + '" onclick="fixtureFilter=\'upcoming\';render();">Oynanacaklar</button>' +
+        '</div>' +
+        filtered.map(function (f) {
+          var isMsHome = f.home === "Manisaspor";
+          var isPlayed = f.status === "played" && f.homeScore !== null && f.awayScore !== null;
+          var badgeHtml = '<span class="badge">Oynanacak</span>';
+          if (isPlayed) {
+            var msScore = isMsHome ? f.homeScore : f.awayScore;
+            var opScore = isMsHome ? f.awayScore : f.homeScore;
+            if (msScore > opScore) badgeHtml = '<span class="badge badge-win">G</span>';
+            else if (msScore === opScore) badgeHtml = '<span class="badge badge-draw">B</span>';
+            else badgeHtml = '<span class="badge badge-loss">M</span>';
+          }
+          return '<div class="match-card">' +
+            '<div class="match-top">' +
+              '<span>' + f.week + '. Hafta • ' + f.date + ' ' + f.time + '</span>' +
+              badgeHtml +
+            '</div>' +
+            '<div class="match-body">' +
+              '<div class="match-team home ' + (isMsHome ? "ms" : "") + '">' + f.home + '</div>' +
+              '<div class="match-score">' + (isPlayed ? f.homeScore + " - " + f.awayScore : "VS") + '</div>' +
+              '<div class="match-team away ' + (!isMsHome ? "ms" : "") + '">' + f.away + '</div>' +
+            '</div>' +
+            (f.note ? '<div style="font-size:11px;color:var(--muted);text-align:center;margin-top:6px;">' + f.note + '</div>' : '') +
+            '<div class="match-actions">' +
+              '<button class="btn btn-sm" onclick="openEditMatchModal(' + f.id + ')">✎ Skoru Düzenle</button>' +
+              '<button class="btn btn-danger btn-sm" onclick="deleteMatch(' + f.id + ')">Sil</button>' +
+            '</div>' +
+          '</div>';
+        }).join("");
+
+      return html;
+    }
+
+    function openEditMatchModal(id) {
+      var fixtures = getFixtures();
+      var f = fixtures.find(function (x) { return x.id === id; });
+      if (!f) return;
+      var html = '' +
+        '<div style="font-size:13px;font-weight:700;margin-bottom:10px;text-align:center;">' + f.home + ' vs ' + f.away + '</div>' +
+        '<div class="form-row">' +
+          '<div class="form-group"><label class="form-label">' + f.home + '</label><input class="form-input" type="number" id="edit-hs" value="' + (f.homeScore !== null ? f.homeScore : "") + '" /></div>' +
+          '<div class="form-group"><label class="form-label">' + f.away + '</label><input class="form-input" type="number" id="edit-as" value="' + (f.awayScore !== null ? f.awayScore : "") + '" /></div>' +
+        '</div>' +
+        '<div class="form-group"><label class="form-label">Durum</label>' +
+          '<select class="form-select" id="edit-status">' +
+            '<option value="played" ' + (f.status === "played" ? "selected" : "") + '>Oynandı</option>' +
+            '<option value="upcoming" ' + (f.status === "upcoming" ? "selected" : "") + '>Oynanacak</option>' +
+          '</select>' +
+        '</div>' +
+        '<button class="btn btn-gold" style="width:100%;" onclick="saveMatchEdit(' + f.id + ')">Kaydet</button>';
+      openModal("Skoru Düzenle", html);
+    }
+
+    function saveMatchEdit(id) {
+      var fixtures = getFixtures();
+      var f = fixtures.find(function (x) { return x.id === id; });
+      if (!f) return;
+      var hs = document.getElementById("edit-hs").value;
+      var as = document.getElementById("edit-as").value;
+      var st = document.getElementById("edit-status").value;
+      f.status = st;
+      if (st === "played" && hs !== "" && as !== "") {
+        f.homeScore = Number(hs);
+        f.awayScore = Number(as);
+      } else {
+        f.homeScore = null;
+        f.awayScore = null;
+      }
+      saveJSON(KEYS.fixtures, fixtures);
+      closeModal();
+      showToast("Maç güncellendi!");
+      render();
+    }
+
+    function openAddMatchModal() {
+      var html = '' +
+        '<div class="form-row">' +
+          '<div class="form-group"><label class="form-label">Hafta</label><input class="form-input" type="number" id="add-week" value="27" /></div>' +
+          '<div class="form-group"><label class="form-label">Tarih</label><input class="form-input" type="date" id="add-date" value="2027-04-25" /></div>' +
+        '</div>' +
+        '<div class="form-group"><label class="form-label">Ev Sahibi</label><input class="form-input" id="add-home" value="Manisaspor" /></div>' +
+        '<div class="form-group"><label class="form-label">Deplasman</label><input class="form-input" id="add-away" placeholder="Rakip takım" /></div>' +
+        '<button class="btn btn-gold" style="width:100%;" onclick="addNewMatch()">Maçı Ekle</button>';
+      openModal("Yeni Maç Ekle", html);
+    }
+
+    function addNewMatch() {
+      var away = (document.getElementById("add-away").value || "").trim();
+      var home = (document.getElementById("add-home").value || "").trim();
+      if (!home || !away) { showToast("Takım adlarını girin."); return; }
+      var fixtures = getFixtures();
+      fixtures.push({
+        id: Date.now(),
+        week: Number(document.getElementById("add-week").value) || 27,
+        date: document.getElementById("add-date").value || "2027-04-25",
+        time: "15:00",
+        home: home,
+        away: away,
+        homeScore: null,
+        awayScore: null,
+        status: "upcoming",
+        note: "Özel eklenen maç"
+      });
+      saveJSON(KEYS.fixtures, fixtures);
+      closeModal();
+      showToast("Yeni maç eklendi!");
+      render();
+    }
+
+    function deleteMatch(id) {
+      var fixtures = getFixtures().filter(function (f) { return f.id !== id; });
+      saveJSON(KEYS.fixtures, fixtures);
+      showToast("Maç silindi.");
+      render();
+    }
+
+    function resetFixtures() {
+      try { localStorage.removeItem(KEYS.fixtures); } catch (e) {}
+      showToast("Fikstür varsayılanlara döndü.");
+      render();
+    }
+
+    function renderLig() {
+      var rows = DEFAULT_STANDINGS.map(function (t) {
+        return {
+          team: t.team,
+          o: t.o, g: t.g, b: t.b, m: t.m, a: t.a, y: t.y,
+          av: t.a - t.y,
+          p: t.g * 3 + t.b,
+          highlight: !!t.highlight
+        };
+      });
+
+      rows.sort(function (x, y) {
+        if (x[sortCol] !== y[sortCol]) return (x[sortCol] - y[sortCol]) * sortDir;
+        return (y.av - x.av);
+      });
+
+      var topScorers = getPlayers().slice().sort(function (a, b) { return (b.goals || 0) - (a.goals || 0); }).slice(0, 5);
+
+      var html = '' +
+        '<div class="section-title-row">' +
+          '<div class="section-title"><span class="accent-bar"></span>PGL 10. Grup (13. Hafta Sonu)</div>' +
+          '<span class="badge badge-gold">30 Aralık 2026</span>' +
+        '</div>' +
+        '<div class="table-wrap" style="margin-bottom:14px;">' +
+          '<table>' +
+            '<thead><tr>' +
+              '<th>#</th>' +
+              '<th class="team-col">Takım</th>' +
+              '<th onclick="sortStandings(\'o\')">O</th>' +
+              '<th onclick="sortStandings(\'g\')">G</th>' +
+              '<th onclick="sortStandings(\'b\')">B</th>' +
+              '<th onclick="sortStandings(\'m\')">M</th>' +
+              '<th onclick="sortStandings(\'a\')">A</th>' +
+              '<th onclick="sortStandings(\'y\')">Y</th>' +
+              '<th onclick="sortStandings(\'av\')">Av</th>' +
+              '<th onclick="sortStandings(\'p\')">P</th>' +
+            '</tr></thead>' +
+            '<tbody>' +
+              rows.map(function (r, idx) {
+                var cls = r.highlight ? "highlight-ms" : (idx === 0 && sortCol === "p" && sortDir === -1 ? "leader-row" : "");
+                return '<tr class="' + cls + '">' +
+                  '<td>' + (idx + 1) + '</td>' +
+                  '<td class="team-col">' + r.team + '</td>' +
+                  '<td>' + r.o + '</td><td>' + r.g + '</td><td>' + r.b + '</td><td>' + r.m + '</td>' +
+                  '<td>' + r.a + '</td><td>' + r.y + '</td>' +
+                  '<td>' + (r.av > 0 ? "+" + r.av : r.av) + '</td>' +
+                  '<td><strong>' + r.p + '</strong></td>' +
+                '</tr>';
+              }).join("") +
+            '</tbody>' +
+          '</table>' +
+        '</div>' +
+        '<div class="card">' +
+          '<div class="section-title" style="margin-bottom:10px;"><span class="accent-bar"></span>Gol Krallığı (Takım İçi)</div>' +
+          topScorers.map(function (p, i) {
+            return '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.05);">' +
+              '<div><strong>' + (i + 1) + '. ' + p.name + '</strong> <span style="font-size:11px;color:var(--muted);">(' + p.pos + ')</span></div>' +
+              '<span class="badge badge-gold">⚽ ' + (p.goals || 0) + '</span>' +
+            '</div>';
+          }).join("") +
+        '</div>';
+
+      return html;
+    }
+
+    function sortStandings(col) {
+      if (sortCol === col) sortDir = sortDir * -1;
+      else { sortCol = col; sortDir = -1; }
+      render();
+    }
+
+    function renderTarzanlar() {
+      var html = '' +
+        '<div class="chips">' +
+          '<button class="chip ' + (tarzanSubTab === "ilk11" ? "active" : "") + '" onclick="tarzanSubTab=\'ilk11\';render();">İlk 11\'ini Kur</button>' +
+          '<button class="chip ' + (tarzanSubTab === "quiz" ? "active" : "") + '" onclick="tarzanSubTab=\'quiz\';render();">Quiz (5 Soru)</button>' +
+          '<button class="chip ' + (tarzanSubTab === "tahmin" ? "active" : "") + '" onclick="tarzanSubTab=\'tahmin\';render();">Skor Tahmini</button>' +
+          '<button class="chip ' + (tarzanSubTab === "tarih" ? "active" : "") + '" onclick="tarzanSubTab=\'tarih\';render();">Tarihçe</button>' +
+        '</div>';
+
+      if (tarzanSubTab === "ilk11") {
+        var formation = localStorage.getItem(KEYS.formation) || "4-2-3-1";
+        var lineup = loadJSON(KEYS.lineup, {});
+        var rows = FORMATIONS[formation] || FORMATIONS["4-2-3-1"];
+        var slotIdx = 0;
+
+        html += '<div class="card">' +
+          '<div class="section-title-row">' +
+            '<div class="section-title"><span class="accent-bar"></span>Taktik Tahtası</div>' +
+            '<select class="form-select" style="width:auto;padding:6px 10px;" onchange="changeFormation(this.value)">' +
+              Object.keys(FORMATIONS).map(function (f) {
+                return '<option value="' + f + '" ' + (formation === f ? "selected" : "") + '>' + f + '</option>';
+              }).join("") +
+            '</select>' +
+          '</div>' +
+          '<div class="pitch">' +
+            rows.map(function (r) {
+              return '<div class="pitch-row">' +
+                r.map(function (pos) {
+                  var key = formation + "_" + slotIdx++;
+                  var assigned = lineup[key] || "Seç";
+                  return '<div class="pitch-slot" onclick="openAssignSlotModal(\'' + key + '\', \'' + pos + '\')">' +
+                    '<div class="slot-circle">' + pos + '</div>' +
+                    '<div class="slot-name">' + assigned + '</div>' +
+                  '</div>';
+                }).join("") +
+              '</div>';
+            }).join("") +
+          '</div>' +
+        '</div>';
+      } else if (tarzanSubTab === "quiz") {
+        if (quizIndex >= QUIZ_QUESTIONS.length) {
+          html += '<div class="card" style="text-align:center;">' +
+            '<div style="font-size:36px;margin-bottom:8px;">🏆</div>' +
+            '<div style="font-size:18px;font-weight:900;color:var(--gold);">Quiz Tamamlandı!</div>' +
+            '<div style="font-size:14px;color:var(--muted);margin:8px 0 14px;">Skorun: ' + quizScore + ' / ' + QUIZ_QUESTIONS.length + '</div>' +
+            '<button class="btn btn-gold" onclick="quizIndex=0;quizScore=0;quizAnswered=false;render();">Tekrar Oyna</button>' +
+          '</div>';
+        } else {
+          var q = QUIZ_QUESTIONS[quizIndex];
+          html += '<div class="card">' +
+            '<div style="font-size:11px;color:var(--gold);font-weight:800;margin-bottom:6px;">SORU ' + (quizIndex + 1) + ' / ' + QUIZ_QUESTIONS.length + '</div>' +
+            '<div style="font-size:15px;font-weight:800;margin-bottom:12px;">' + q.q + '</div>' +
+            q.opts.map(function (opt, idx) {
+              return '<button class="quiz-option" id="q-opt-' + idx + '" onclick="answerQuiz(' + idx + ')">' + opt + '</button>';
+            }).join("") +
+          '</div>';
+        }
+      } else if (tarzanSubTab === "tahmin") {
+        var pred = loadJSON(KEYS.predictions, { ms: 2, op: 1 });
+        html += '<div class="card card-gold">' +
+          '<div class="section-title" style="margin-bottom:8px;"><span class="accent-bar"></span>Derbi Skor Tahmini</div>' +
+          '<div style="font-size:12px;color:var(--muted);margin-bottom:12px;">24 Ocak 2027 • Manisaspor vs 1965 Nurlupınar Gençlergücü</div>' +
+          '<div class="form-row">' +
+            '<div class="form-group"><label class="form-label">Manisaspor</label><input class="form-input" type="number" min="0" id="pred-ms" value="' + pred.ms + '" /></div>' +
+            '<div class="form-group"><label class="form-label">1965 Nurlupınar</label><input class="form-input" type="number" min="0" id="pred-op" value="' + pred.op + '" /></div>' +
+          '</div>' +
+          '<button class="btn btn-gold" style="width:100%;" onclick="savePrediction()">Tahminimi Kaydet</button>' +
+        '</div>';
+      } else if (tarzanSubTab === "tarih") {
+        html += '<div class="card">' +
+          '<div class="section-title" style="margin-bottom:12px;"><span class="accent-bar"></span>Kulüp Tarihçesi (1965 - 2026)</div>' +
+          HISTORY_TIMELINE.map(function (t) {
+            return '<div class="timeline-item">' +
+              '<div class="timeline-year">' + t.year + '</div>' +
+              '<div class="timeline-text">' + t.text + '</div>' +
+            '</div>';
+          }).join("") +
+        '</div>';
+      }
+
+      return html;
+    }
+
+    function changeFormation(f) {
+      try { localStorage.setItem(KEYS.formation, f); } catch (e) {}
+      render();
+    }
+
+    function openAssignSlotModal(slotKey, pos) {
+      var players = getPlayers();
+      var html = players.map(function (p) {
+        return '<button class="quiz-option" onclick="assignPlayerToSlot(\'' + slotKey + '\', \'' + p.name.replace(/'/g, "") + '\')">' +
+          '#' + p.num + ' ' + p.name + ' <span style="color:var(--muted);font-size:11px;">(' + p.pos + ')</span>' +
+        '</button>';
+      }).join("");
+      openModal(pos + " Pozisyonuna Oyuncu Seç", html);
+    }
+
+    function assignPlayerToSlot(key, name) {
+      var lineup = loadJSON(KEYS.lineup, {});
+      lineup[key] = name.split(" ")[0];
+      saveJSON(KEYS.lineup, lineup);
+      closeModal();
+      showToast(name + " sahaya eklendi!");
+      render();
+    }
+
+    function answerQuiz(idx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      var q = QUIZ_QUESTIONS[quizIndex];
+      var chosen = document.getElementById("q-opt-" + idx);
+      var correct = document.getElementById("q-opt-" + q.ans);
+      if (idx === q.ans) {
+        quizScore++;
+        if (chosen) chosen.classList.add("correct");
+      } else {
+        if (chosen) chosen.classList.add("wrong");
+        if (correct) correct.classList.add("correct");
+      }
+      setTimeout(function () {
+        quizIndex++;
+        quizAnswered = false;
+        render();
+      }, 900);
+    }
+
+    function savePrediction() {
+      var ms = Number(document.getElementById("pred-ms").value) || 0;
+      var op = Number(document.getElementById("pred-op").value) || 0;
+      saveJSON(KEYS.predictions, { ms: ms, op: op });
+      showToast("Tahminin kaydedildi: " + ms + " - " + op);
+    }
+
+    /* ========================
+       ARAMA & BİLDİRİMLER
+       ======================== */
+    function openSearchModal() {
+      var html = '' +
+        '<input class="form-input" id="search-input" placeholder="Oyuncu veya takım ara..." oninput="runSearch(this.value)" />' +
+        '<div id="search-results" style="margin-top:12px;"></div>';
+      openModal("Uygulama İçi Arama", html);
+      runSearch("");
+    }
+
+    function runSearch(q) {
+      var box = document.getElementById("search-results");
+      if (!box) return;
+      var query = (q || "").toLowerCase();
+      var pHits = getPlayers().filter(function (p) { return p.name.toLowerCase().indexOf(query) !== -1; });
+      box.innerHTML = pHits.map(function (p) {
+        return '<div style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:13px;">' +
+          '<strong>#' + p.num + ' ' + p.name + '</strong> • <span style="color:var(--muted);">' + p.pos + '</span>' +
+        '</div>';
+      }).join("") || '<div style="font-size:12px;color:var(--muted);">Sonuç bulunamadı.</div>';
+    }
+
+    function openNotificationsModal() {
+      var html = NEWS_ITEMS.map(function (n) {
+        return '<div class="news-item">' +
+          '<div class="news-date">' + n.date + '</div>' +
+          '<div class="news-title">' + n.title + '</div>' +
+          '<div class="news-desc">' + n.desc + '</div>' +
+        '</div>';
+      }).join("");
+      openModal("Bildirimler & Duyurular", html);
+    }
+
+    /* ========================
+       ANA RENDER & BAŞLATMA
+       ======================== */
+    function render() {
+      try {
+        var container = document.getElementById("app-content");
+        if (!container) return;
+        if (currentTab === "ozet") {
+          container.innerHTML = renderOzet();
+          startCountdown();
+        } else if (currentTab === "kadro") {
+          container.innerHTML = renderKadro();
+        } else if (currentTab === "fikstur") {
+          container.innerHTML = renderFikstur();
+        } else if (currentTab === "lig") {
+          container.innerHTML = renderLig();
+        } else if (currentTab === "tarzanlar") {
+          container.innerHTML = renderTarzanlar();
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      try {
+        initCustomLogos();
+        render();
+      } catch (err) {
+        console.error(err);
+      }
+    });
+  </script>
+</body>
+</html>
